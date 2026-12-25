@@ -1,0 +1,31 @@
+# Environment & Secret Files
+.env
+.env.*
+!.env.example
+*.local
+
+# Backend / Maven / Java
+backend/target/
+backend/uploads/
+*.jar
+*.war
+*.log
+.mvn/timing.properties
+!.mvn/wrapper/maven-wrapper.jar
+
+# Frontend / Node
+frontend/node_modules/
+frontend/dist/
+frontend/coverage/
+frontend/.vercel/
+*.tsbuildinfo
+npm-debug.log*
+
+# SonarQube & IDE
+.sonar/
+.scannerwork/
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
