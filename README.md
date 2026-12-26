@@ -117,10 +117,10 @@ All 9 tables use `InnoDB` and `utf8mb4_unicode_ci`:
    docker compose --env-file .env -f docker/docker-compose.yml up --build
    ```
 3. Access:
-   - Frontend: `http://localhost:5174`
-   - Backend Swagger UI: `http://localhost:8090/swagger-ui.html`
-   - Backend Health: `http://localhost:8090/actuator/health`
-   - MySQL 8.4: `localhost:3307` (`shopping_db`)
+   - Frontend: `http://localhost:5175`
+   - Backend Swagger UI: `http://localhost:8095/swagger-ui.html`
+   - Backend Health: `http://localhost:8095/actuator/health`
+   - MySQL 8.4: `localhost:3308` (`shopping_db`)
 
 ## 10. Running Automated Tests
 ```bash
