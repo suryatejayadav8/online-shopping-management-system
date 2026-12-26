@@ -138,7 +138,9 @@ pipeline {
                   docker image inspect "${BACKEND_IMAGE}:${IMAGE_TAG}" >/dev/null
                   docker image inspect "${FRONTEND_IMAGE}:${IMAGE_TAG}" >/dev/null
                   docker run --rm --entrypoint java "${BACKEND_IMAGE}:${IMAGE_TAG}" -version
-                  docker run --rm --entrypoint nginx "${FRONTEND_IMAGE}:${IMAGE_TAG}" -t
+                  docker run --rm --entrypoint test "${BACKEND_IMAGE}:${IMAGE_TAG}" -f /app/app.jar
+                  docker run --rm --add-host=osm-backend:127.0.0.1 --entrypoint nginx "${FRONTEND_IMAGE}:${IMAGE_TAG}" -t
+                  docker run --rm --entrypoint test "${FRONTEND_IMAGE}:${IMAGE_TAG}" -f /usr/share/nginx/html/index.html
                   if docker compose version >/dev/null 2>&1; then
                     docker compose -f docker/docker-compose.yml config -q
                   fi
