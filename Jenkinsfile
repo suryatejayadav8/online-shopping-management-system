@@ -9,7 +9,7 @@ pipeline {
 
     environment {
         PROJECT_NAME       = 'OnlineShopping-CI-CD'
-        SONAR_PROJECT_KEY  = 'online-shopping-management'
+        SONAR_PROJECT_KEY  = 'online-shopping-management-system'
         BACKEND_IMAGE      = 'osm-backend'
         FRONTEND_IMAGE     = 'osm-frontend'
         IMAGE_TAG          = "${env.BUILD_NUMBER}"
