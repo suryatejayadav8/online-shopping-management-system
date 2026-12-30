@@ -54,7 +54,7 @@ public class CartService {
     public CartDtos.CartDto addItem(Long userId, CartDtos.AddCartItemRequest request) {
         Cart cart = getOrCreateCart(userId);
         Product product = productRepository.findByIdWithCategory(request.productId())
-                .filter(Product::isActive)
+                .filter(p -> p.isActive() && p.getCategory().isActive())
                 .orElseThrow(() -> new ResourceNotFoundException("Product not found or unavailable."));
 
         if (product.getStockQuantity() <= 0) {
@@ -91,7 +91,7 @@ public class CartService {
         CartItem item = cartItemRepository.findByIdAndCartUserId(itemId, userId)
                 .orElseThrow(() -> new ResourceNotFoundException("Cart item not found."));
         Product product = item.getProduct();
-        if (!product.isActive()) {
+        if (!product.isActive() || !product.getCategory().isActive()) {
             throw new BadRequestException("This product is no longer available.");
         }
         if (request.quantity() > product.getStockQuantity()) {

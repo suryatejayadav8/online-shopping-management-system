@@ -56,7 +56,7 @@ public class ProductService {
 
     @Transactional(readOnly = true)
     public List<CatalogDtos.CategoryDto> listCategories() {
-        return categoryRepository.findAllByOrderByNameAsc().stream()
+        return categoryRepository.findByActiveTrueOrderByNameAsc().stream()
                 .map(mapper::toCategoryDto)
                 .toList();
     }
@@ -64,6 +64,7 @@ public class ProductService {
     @Transactional(readOnly = true)
     public CatalogDtos.CategoryDto getCategory(Long id) {
         Category category = categoryRepository.findById(id)
+                .filter(Category::isActive)
                 .orElseThrow(() -> new ResourceNotFoundException("Category not found."));
         return mapper.toCategoryDto(category);
     }
@@ -100,7 +101,7 @@ public class ProductService {
     @Transactional(readOnly = true)
     public CatalogDtos.ProductDto getActiveProduct(Long id) {
         Product product = productRepository.findByIdWithCategory(id)
-                .filter(Product::isActive)
+                .filter(p -> p.isActive() && p.getCategory().isActive())
                 .orElseThrow(() -> new ResourceNotFoundException("Product not found."));
         return mapper.toProductDto(product);
     }

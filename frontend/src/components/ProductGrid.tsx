@@ -3,8 +3,8 @@ import { ProductCard } from './ProductCard';
 
 export function ProductGrid({
   products,
-  emptyTitle = 'No products found',
-  emptyMessage = 'Try adjusting your search keywords or category filters.',
+  emptyTitle = 'No electronics found',
+  emptyMessage = 'Try adjusting your search keywords, brand, or category filters.',
 }: {
   products: Product[];
   emptyTitle?: string;
@@ -12,9 +12,9 @@ export function ProductGrid({
 }) {
   if (products.length === 0) {
     return (
-      <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center">
-        <h3 className="text-lg font-bold text-slate-800">{emptyTitle}</h3>
-        <p className="mt-1 text-sm text-slate-500">{emptyMessage}</p>
+      <div className="rounded-3xl border border-dashed border-[#EEE7DF] bg-[#FFF9F3] p-12 text-center">
+        <h3 className="font-display text-xl font-bold text-[#172C3A]">{emptyTitle}</h3>
+        <p className="mt-1.5 text-sm text-[#777777]">{emptyMessage}</p>
       </div>
     );
   }

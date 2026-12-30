@@ -39,7 +39,7 @@ export function OrderDetailsPage() {
     return (
       <div className="mx-auto max-w-3xl px-4 py-14 text-center">
         <p className="text-rose-600">{error || 'Order not found.'}</p>
-        <Link to="/orders" className="mt-4 inline-block text-sm font-semibold text-brand-600">
+        <Link to="/orders" className="mt-4 inline-block text-sm font-semibold text-[#EF8954]">
           Back to My Orders
         </Link>
       </div>
@@ -63,20 +63,20 @@ export function OrderDetailsPage() {
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:px-8">
-      <Link to="/orders" className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-600 hover:text-brand-600">
+      <Link to="/orders" className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#777777] transition hover:text-[#EF8954]">
         <ArrowLeft className="h-4 w-4" />
         Back to My Orders
       </Link>
 
-      <div className="mt-5 flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+      <div className="mt-5 flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-[#EEE7DF] bg-white p-6 shadow-card">
         <div>
-          <div className="flex items-center gap-3">
-            <h1 className="font-mono text-2xl font-extrabold text-slate-900">{order.orderNumber}</h1>
+          <div className="flex flex-wrap items-center gap-3">
+            <h1 className="font-mono text-2xl font-bold text-[#172C3A]">{order.orderNumber}</h1>
             <span className={`rounded-full border px-3 py-1 text-xs font-bold ${badge.color}`}>
               {badge.label}
             </span>
           </div>
-          <p className="mt-1 text-xs text-slate-500">Placed on {formatDateTime(order.createdAt)}</p>
+          <p className="mt-1 text-xs text-[#777777]">Placed on {formatDateTime(order.createdAt)}</p>
         </div>
 
         {canCancel && (
@@ -91,10 +91,9 @@ export function OrderDetailsPage() {
         )}
       </div>
 
-      {/* Tracking Timeline */}
       {order.orderStatus !== 'CANCELLED' && (
-        <div className="mt-6 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
-          <h2 className="font-display text-base font-bold text-slate-900">Order Tracking</h2>
+        <div className="mt-6 rounded-3xl border border-[#EEE7DF] bg-white p-6 shadow-card">
+          <h2 className="font-display text-lg font-bold text-[#172C3A]">Order Tracking</h2>
           <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-6">
             {TRACK_STEPS.map((step, idx) => {
               const reached = activeStepIndex >= idx;
@@ -102,10 +101,12 @@ export function OrderDetailsPage() {
                 <div
                   key={step}
                   className={`rounded-2xl border p-3 text-center text-xs font-semibold ${
-                    reached ? 'border-emerald-200 bg-emerald-50 text-emerald-800' : 'border-slate-200 bg-slate-50 text-slate-400'
+                    reached
+                      ? 'border-[#EF8954]/50 bg-[#FFF9F3] text-[#172C3A]'
+                      : 'border-[#EEE7DF] bg-white text-[#777777]'
                   }`}
                 >
-                  <CheckCircle2 className={`mx-auto mb-1.5 h-5 w-5 ${reached ? 'text-emerald-600' : 'text-slate-300'}`} />
+                  <CheckCircle2 className={`mx-auto mb-1.5 h-5 w-5 ${reached ? 'text-[#EF8954]' : 'text-[#EEE7DF]'}`} />
                   {ORDER_STATUS_META[step].label}
                 </div>
               );
@@ -115,54 +116,54 @@ export function OrderDetailsPage() {
       )}
 
       <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-3">
-        <div className="space-y-3 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm lg:col-span-2">
-          <h2 className="font-display text-base font-bold text-slate-900">Items Ordered</h2>
+        <div className="space-y-3 rounded-3xl border border-[#EEE7DF] bg-white p-6 shadow-card lg:col-span-2">
+          <h2 className="font-display text-lg font-bold text-[#172C3A]">Items Ordered</h2>
           {order.items.map((item) => (
-            <div key={item.id} className="flex items-center gap-4 border-b border-slate-100 py-3 last:border-b-0">
+            <div key={item.id} className="flex items-center gap-4 border-b border-[#EEE7DF] py-3 last:border-b-0">
               <img
                 src={resolveImageUrl(item.productImage)}
                 alt={item.productName}
-                className="h-16 w-16 rounded-xl object-cover bg-slate-100"
+                className="h-16 w-16 rounded-xl border border-[#EEE7DF] bg-[#FFF9F3] object-cover"
               />
-              <div className="flex-1">
-                <Link to={`/products/${item.productId}`} className="font-bold text-slate-900 hover:text-brand-600">
+              <div className="min-w-0 flex-1">
+                <Link to={`/products/${item.productId}`} className="font-bold text-[#172C3A] hover:text-[#EF8954]">
                   {item.productName}
                 </Link>
-                <p className="text-xs text-slate-500">
-                  SKU: {item.productSku} · Qty: {item.quantity} × {formatCurrency(item.unitPrice)}
+                <p className="text-xs text-[#777777]">
+                  SKU: {item.productSku} · Qty: {item.quantity} &times; {formatCurrency(item.unitPrice)}
                 </p>
               </div>
-              <span className="font-bold text-slate-900">{formatCurrency(item.subtotal)}</span>
+              <span className="font-bold text-[#172C3A]">{formatCurrency(item.subtotal)}</span>
             </div>
           ))}
         </div>
 
         <div className="space-y-6">
-          <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm text-sm">
-            <h2 className="font-display text-base font-bold text-slate-900">Shipping Address</h2>
-            <p className="mt-3 font-bold text-slate-800">{order.shippingName}</p>
-            <p className="text-slate-600">{order.shippingAddress}</p>
-            <p className="text-slate-600">{order.shippingCity}, {order.shippingState} - {order.shippingPostalCode}</p>
-            <p className="text-slate-600">{order.shippingCountry}</p>
-            <p className="mt-2 text-xs text-slate-500">Phone: {order.shippingPhone}</p>
+          <div className="rounded-3xl border border-[#EEE7DF] bg-[#FFF9F3] p-6 text-sm shadow-card">
+            <h2 className="font-display text-lg font-bold text-[#172C3A]">Shipping Address</h2>
+            <p className="mt-3 font-bold text-[#172C3A]">{order.shippingName}</p>
+            <p className="text-[#777777]">{order.shippingAddress}</p>
+            <p className="text-[#777777]">{order.shippingCity}, {order.shippingState} - {order.shippingPostalCode}</p>
+            <p className="text-[#777777]">{order.shippingCountry}</p>
+            <p className="mt-2 text-xs text-[#777777]">Phone: {order.shippingPhone}</p>
           </div>
 
-          <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm text-sm">
-            <h2 className="font-display text-base font-bold text-slate-900">Payment Summary</h2>
+          <div className="rounded-3xl border border-[#EEE7DF] bg-[#FFF9F3] p-6 text-sm shadow-card">
+            <h2 className="font-display text-lg font-bold text-[#172C3A]">Payment Summary</h2>
             <dl className="mt-3 space-y-2">
-              <div className="flex justify-between text-slate-600">
+              <div className="flex justify-between text-[#777777]">
                 <dt>Subtotal</dt>
-                <dd>{formatCurrency(order.subtotalAmount)}</dd>
+                <dd className="text-[#172C3A]">{formatCurrency(order.subtotalAmount)}</dd>
               </div>
-              <div className="flex justify-between text-slate-600">
+              <div className="flex justify-between text-[#777777]">
                 <dt>Shipping</dt>
-                <dd>{order.shippingAmount === 0 ? 'FREE' : formatCurrency(order.shippingAmount)}</dd>
+                <dd className="text-[#172C3A]">{order.shippingAmount === 0 ? 'FREE' : formatCurrency(order.shippingAmount)}</dd>
               </div>
-              <div className="flex justify-between border-t border-slate-200 pt-2 font-extrabold text-slate-900">
+              <div className="flex justify-between border-t border-[#EEE7DF] pt-2 font-extrabold text-[#172C3A]">
                 <dt>Total</dt>
                 <dd>{formatCurrency(order.totalAmount)}</dd>
               </div>
-              <div className="pt-2 text-xs text-slate-500">
+              <div className="pt-2 text-xs text-[#777777]">
                 Method: {order.paymentMethod.replaceAll('_', ' ')} ({order.paymentStatus})
               </div>
             </dl>

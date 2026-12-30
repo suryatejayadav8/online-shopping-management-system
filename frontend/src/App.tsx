@@ -2,6 +2,7 @@ import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
 import { CartProvider } from './context/CartContext';
 import { NotificationProvider } from './context/NotificationContext';
+import { WishlistProvider } from './context/WishlistContext';
 import { MainLayout } from './layouts/MainLayout';
 import { AdminLayout } from './layouts/AdminLayout';
 import { ProtectedRoute } from './components/ProtectedRoute';
@@ -12,6 +13,7 @@ import { VerifyOtpPage } from './pages/VerifyOtpPage';
 import { ProductListPage } from './pages/ProductListPage';
 import { ProductDetailsPage } from './pages/ProductDetailsPage';
 import { SearchResultsPage } from './pages/SearchResultsPage';
+import { WishlistPage } from './pages/WishlistPage';
 import { CartPage } from './pages/CartPage';
 import { CheckoutPage } from './pages/CheckoutPage';
 import { AddressesPage } from './pages/AddressesPage';
@@ -38,6 +40,7 @@ export function AppRoutes() {
         <Route path="/products" element={<ProductListPage />} />
         <Route path="/products/:id" element={<ProductDetailsPage />} />
         <Route path="/search" element={<SearchResultsPage />} />
+        <Route path="/wishlist" element={<WishlistPage />} />
         <Route path="/about" element={<AboutPage />} />
         <Route path="/contact" element={<ContactPage />} />
 
@@ -76,7 +79,9 @@ export default function App() {
       <NotificationProvider>
         <AuthProvider>
           <CartProvider>
-            <AppRoutes />
+            <WishlistProvider>
+              <AppRoutes />
+            </WishlistProvider>
           </CartProvider>
         </AuthProvider>
       </NotificationProvider>

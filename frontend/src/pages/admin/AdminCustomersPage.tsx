@@ -39,41 +39,42 @@ export function AdminCustomersPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="font-display text-2xl font-extrabold text-slate-900">Registered Customers</h1>
-        <p className="text-sm text-slate-500">View customer accounts and control account access.</p>
+        <span className="text-xs font-bold uppercase tracking-[0.16em] text-[#EF8954]">Directory</span>
+        <h1 className="mt-1 font-display text-3xl font-bold text-[#172C3A]">Registered Customers</h1>
+        <p className="text-sm text-[#777777]">View customer accounts and control account access.</p>
       </div>
 
       {loading ? (
         <LoadingSpinner label="Loading customer directory..." />
       ) : (
-        <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm">
-          <table className="min-w-full divide-y divide-slate-200 text-left text-sm">
-            <thead className="bg-slate-50 text-xs font-bold uppercase text-slate-500">
+        <div className="overflow-x-auto rounded-2xl border border-[#EEE7DF] bg-white shadow-card">
+          <table className="min-w-full divide-y divide-[#EEE7DF] text-left text-sm">
+            <thead className="bg-[#FFF9F3] text-xs font-bold uppercase tracking-wider text-[#777777]">
               <tr>
-                <th className="px-4 py-3">Customer</th>
-                <th className="px-4 py-3">Verified</th>
-                <th className="px-4 py-3">Joined</th>
-                <th className="px-4 py-3">Status</th>
-                <th className="px-4 py-3 text-right">Action</th>
+                <th className="px-4 py-3.5">Customer</th>
+                <th className="px-4 py-3.5">Verified</th>
+                <th className="px-4 py-3.5">Joined</th>
+                <th className="px-4 py-3.5">Status</th>
+                <th className="px-4 py-3.5 text-right">Action</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-[#EEE7DF]">
               {customers.map((c) => (
-                <tr key={c.id}>
-                  <td className="px-4 py-3">
-                    <p className="font-bold text-slate-900">{c.fullName || 'Customer'}</p>
-                    <p className="text-xs text-slate-500">{c.email}</p>
+                <tr key={c.id} className="transition hover:bg-[#FFF9F3]/60">
+                  <td className="px-4 py-3.5">
+                    <p className="font-bold text-[#172C3A]">{c.fullName || 'Customer'}</p>
+                    <p className="text-xs text-[#777777]">{c.email}</p>
                   </td>
-                  <td className="px-4 py-3 text-xs font-semibold text-emerald-700">
+                  <td className="px-4 py-3.5 text-xs font-semibold text-emerald-700">
                     {c.emailVerified ? 'OTP Verified' : 'Pending'}
                   </td>
-                  <td className="px-4 py-3 text-xs text-slate-500">{formatDateTime(c.createdAt)}</td>
-                  <td className="px-4 py-3">
+                  <td className="px-4 py-3.5 text-xs text-[#777777]">{formatDateTime(c.createdAt)}</td>
+                  <td className="px-4 py-3.5">
                     <span className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${c.accountStatus === 'ACTIVE' ? 'bg-emerald-50 text-emerald-700' : 'bg-rose-50 text-rose-700'}`}>
                       {c.accountStatus}
                     </span>
                   </td>
-                  <td className="px-4 py-3 text-right">
+                  <td className="px-4 py-3.5 text-right">
                     <button
                       type="button"
                       onClick={() => toggleStatus(c)}

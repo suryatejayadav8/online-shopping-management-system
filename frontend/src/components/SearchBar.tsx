@@ -26,13 +26,13 @@ export function SearchBar({ initialQuery = '', className = '' }: { initialQuery?
         type="search"
         value={query}
         onChange={(e) => setQuery(e.target.value)}
-        placeholder="Search headphones, keyboards, sneakers..."
-        className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2.5 pl-4 pr-11 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500/20"
+        placeholder="Search for products..."
+        className="w-full rounded-full border border-[#EEE7DF] bg-[#FFF9F3] py-2 pl-4 pr-10 text-sm text-[#172C3A] placeholder:text-[#777777] transition focus:border-[#EF8954] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#F8E5D6]"
       />
       <button
         type="submit"
         aria-label="Submit search"
-        className="absolute right-1.5 rounded-lg bg-brand-600 p-1.5 text-white transition hover:bg-brand-700"
+        className="absolute right-2 rounded-full p-1.5 text-[#777777] transition hover:text-[#EF8954]"
       >
         <Search className="h-4 w-4" />
       </button>

@@ -23,29 +23,31 @@ export function ConfirmationDialog({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#172C3A]/40 p-4 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       aria-labelledby="confirm-dialog-title"
     >
-      <div className="w-full max-w-md rounded-2xl bg-white p-6 shadow-xl">
-        <h3 id="confirm-dialog-title" className="text-lg font-bold text-slate-900">
+      <div className="w-full max-w-md rounded-3xl border border-[#EEE7DF] bg-white p-6 shadow-soft">
+        <h3 id="confirm-dialog-title" className="font-display text-xl font-bold text-[#172C3A]">
           {title}
         </h3>
-        <p className="mt-2 text-sm text-slate-600">{message}</p>
+        <p className="mt-2 text-sm text-[#777777]">{message}</p>
         <div className="mt-6 flex justify-end gap-3">
           <button
             type="button"
             onClick={onCancel}
-            className="rounded-lg border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+            className="rounded-xl border border-[#EEE7DF] bg-[#FFF9F3] px-4 py-2.5 text-sm font-semibold text-[#172C3A] transition hover:border-[#EF8954]"
           >
             {cancelLabel}
           </button>
           <button
             type="button"
             onClick={onConfirm}
-            className={`rounded-lg px-4 py-2 text-sm font-semibold text-white ${
-              danger ? 'bg-rose-600 hover:bg-rose-700' : 'bg-brand-600 hover:bg-brand-700'
+            className={`rounded-xl px-4 py-2.5 text-sm font-semibold text-white transition ${
+              danger
+                ? 'bg-rose-600 hover:bg-rose-700'
+                : 'bg-[#EF8954] hover:bg-[#E2743D]'
             }`}
           >
             {confirmLabel}

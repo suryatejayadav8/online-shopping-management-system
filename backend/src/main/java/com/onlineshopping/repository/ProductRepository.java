@@ -19,6 +19,7 @@ public interface ProductRepository extends JpaRepository<Product, Long> {
         SELECT p FROM Product p
         JOIN FETCH p.category c
         WHERE p.active = true
+          AND c.active = true
           AND (:categoryId IS NULL OR c.id = :categoryId)
           AND (:featuredOnly = false OR p.featured = true)
           AND (:minPrice IS NULL OR (p.price * (1 - p.discountPercentage / 100.0)) >= :minPrice)
@@ -31,6 +32,7 @@ public interface ProductRepository extends JpaRepository<Product, Long> {
         SELECT COUNT(p) FROM Product p
         JOIN p.category c
         WHERE p.active = true
+          AND c.active = true
           AND (:categoryId IS NULL OR c.id = :categoryId)
           AND (:featuredOnly = false OR p.featured = true)
           AND (:minPrice IS NULL OR (p.price * (1 - p.discountPercentage / 100.0)) >= :minPrice)
@@ -58,7 +60,7 @@ public interface ProductRepository extends JpaRepository<Product, Long> {
     @Query("SELECT p FROM Product p WHERE p.id = :id")
     Optional<Product> findByIdForUpdate(@Param("id") Long id);
 
-    @Query("SELECT p FROM Product p JOIN FETCH p.category WHERE p.active = true AND p.stockQuantity <= :threshold ORDER BY p.stockQuantity ASC")
+    @Query("SELECT p FROM Product p JOIN FETCH p.category WHERE p.active = true AND p.category.active = true AND p.stockQuantity <= :threshold ORDER BY p.stockQuantity ASC")
     List<Product> findLowStockProducts(@Param("threshold") int threshold);
 
     boolean existsBySkuIgnoreCase(String sku);

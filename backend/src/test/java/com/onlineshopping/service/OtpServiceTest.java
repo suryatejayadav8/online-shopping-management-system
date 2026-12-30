@@ -35,11 +35,11 @@ class OtpServiceTest {
     @BeforeEach
     void setUp() {
         AppProperties props = new AppProperties(
-                "NovaMart",
+                "ELECTROHUB",
                 new AppProperties.Admin("admin@novamart.test", "Admin"),
                 new AppProperties.Jwt("jwt-secret-key-minimum-length", 86400000L, "novamart_auth", false, "Lax"),
                 new AppProperties.Otp("otp-hmac-secret-test-key", 300, 60, 5, 900, 5),
-                new AppProperties.Email("local", "noreply@novamart.test", "NovaMart", ""),
+                new AppProperties.Email("local", "noreply@novamart.test", "ELECTROHUB", ""),
                 new AppProperties.Upload("uploads"),
                 new AppProperties.Cors(List.of("http://localhost:5174"))
         );

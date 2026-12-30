@@ -1,5 +1,5 @@
 # B.Tech Final-Year Project Report
-## Online Shopping Management System with End-to-End DevOps CI/CD Automation
+## ELECTROHUB – Full-Stack Electronics E-Commerce Application with End-to-End DevOps CI/CD Automation
 
 **Author:** Surya Teja Yadav  
 **Domain:** Java Full-Stack Development & DevOps Engineering  
@@ -7,7 +7,7 @@
 ---
 
 ## 1. Abstract
-The **Online Shopping Management System (NovaMart)** is a full-stack e-commerce platform developed with **React.js, Tailwind CSS, Java 21, Spring Boot 3.4, Spring Security, Spring Data JPA, and MySQL 8.4**, integrated with an end-to-end DevOps CI/CD pipeline using **Docker, Jenkins, SonarQube, GitHub, Vercel, and Render**. The system eliminates traditional static password vulnerabilities through **cryptographically secure, single-use 6-digit Email OTP authentication** and guarantees transactional inventory integrity via MySQL InnoDB pessimistic row locking.
+**ELECTROHUB – Full-Stack Electronics E-Commerce Application** is a full-stack electronics shopping platform developed with **React.js, TypeScript, Tailwind CSS, Java 21, Spring Boot 3.4, Spring Security, Spring Data JPA, and MySQL 8.4**, integrated with an end-to-end DevOps CI/CD pipeline using **Docker, Jenkins, SonarQube, GitHub, Vercel, and Render**. The system eliminates traditional static password vulnerabilities through **cryptographically secure, single-use 6-digit Email OTP authentication** and guarantees transactional inventory integrity via MySQL InnoDB pessimistic row locking.
 
 ## 2. Introduction
 Modern digital commerce demands responsive user experiences, strict role-based security, transactional consistency during concurrent checkouts, and automated software delivery pipelines. This project bridges full-stack software engineering and production DevOps practices into a modular, maintainable monorepo suitable for enterprise-style deployment.

@@ -42,7 +42,7 @@ public class EmailService {
     }
 
     public void sendOtpEmail(String recipientEmail, String otp, int expiryMinutes) {
-        String appName = appProperties.name() != null ? appProperties.name() : "NovaMart";
+        String appName = appProperties.name() != null ? appProperties.name() : "ELECTROHUB";
         String subject = appName + " — Your 6-digit login verification code";
         String html = templateBuilder.buildOtpEmailHtml(appName, recipientEmail, otp, expiryMinutes);
         String mode = appProperties.email() != null && appProperties.email().mode() != null

@@ -1,12 +1,12 @@
-# Online Shopping Management System (NovaMart) — End-to-End DevOps CI/CD
+# ELECTROHUB – Full-Stack Electronics E-Commerce Application
 
-A full-stack e-commerce application built with **React.js (Vite + Tailwind CSS)**, **Java 21 + Spring Boot 3.4**, and **MySQL 8.4**, featuring passwordless **6-digit Email OTP authentication**, **Spring Security JWT**, **Role-Based Admin Dashboard**, **Docker & Docker Compose**, **Jenkins CI/CD**, **SonarQube**, and automated portfolio integration.
+A full-stack electronics e-commerce application built with **React.js (TypeScript, Vite, Tailwind CSS)**, **Java 21 + Spring Boot 3.4**, and **MySQL 8.4**, featuring passwordless **6-digit Email OTP authentication**, **Spring Security JWT**, **Role-Based Admin Dashboard**, **Docker & Docker Compose**, **Jenkins CI/CD**, **SonarQube**, and automated portfolio integration.
 
 ---
 
 ## 1. Project Overview
-NovaMart provides a complete online shopping experience for customers and store administrators:
-- **Customers**: Passwordless registration and sign-in via 6-digit Email OTP, catalog browsing, search, category/price filtering, sorting, persistent MySQL shopping cart, delivery address book, transactional Cash on Delivery (COD) checkout, order tracking, and eligible order cancellation with automatic stock restoration.
+**ELECTROHUB** is a full-stack electronics shopping platform engineered for customers and store administrators:
+- **Customers**: Passwordless registration and sign-in via 6-digit Email OTP, electronics catalog browsing, keyword search, category/price/brand/rating filtering, sorting, persistent MySQL shopping cart, wishlist management, delivery address book, transactional Cash on Delivery (COD) checkout, order tracking, and eligible order cancellation with automatic stock restoration.
 - **Administrators**: Role-protected dashboard displaying customer counts, active/total products, order pipeline counts, completed/pipeline revenue, low-stock alerts, product CRUD with image uploads, category management, order fulfillment updates, and customer account activation/deactivation.
 
 ## 2. Problem Statement & Objectives

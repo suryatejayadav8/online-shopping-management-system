@@ -6,10 +6,12 @@ import { describe, expect, it, vi, beforeEach } from 'vitest';
 import { NotificationProvider } from '../context/NotificationContext';
 import { AuthProvider } from '../context/AuthContext';
 import { CartProvider } from '../context/CartContext';
+import { WishlistProvider } from '../context/WishlistContext';
 import { LoginPage } from '../pages/LoginPage';
 import { VerifyOtpPage } from '../pages/VerifyOtpPage';
 import { ProductListPage } from '../pages/ProductListPage';
 import { ProductDetailsPage } from '../pages/ProductDetailsPage';
+import { WishlistPage } from '../pages/WishlistPage';
 import { CartPage } from '../pages/CartPage';
 import { CheckoutPage } from '../pages/CheckoutPage';
 import { AdminDashboardPage } from '../pages/admin/AdminDashboardPage';
@@ -29,14 +31,15 @@ vi.mock('../services/api', async () => {
     },
     catalogApi: {
       listCategories: vi.fn().mockResolvedValue([
-        { id: 1, name: 'Electronics', description: 'Tech', imageUrl: null, createdAt: '2026-01-01T00:00:00Z' },
+        { id: 1, name: 'Headphones & Earbuds', description: 'Wireless ANC headphones and earbuds', imageUrl: null, createdAt: '2026-01-01T00:00:00Z' },
+        { id: 2, name: 'Laptops & Computers', description: 'Ultrabooks and workstations', imageUrl: null, createdAt: '2026-01-01T00:00:00Z' },
       ]),
       listProducts: vi.fn().mockResolvedValue({
         content: [
           {
             id: 10,
             categoryId: 1,
-            categoryName: 'Electronics',
+            categoryName: 'Headphones & Earbuds',
             name: 'Studio Headphones',
             sku: 'HD-10',
             brand: 'Sony',
@@ -62,7 +65,7 @@ vi.mock('../services/api', async () => {
       getProduct: vi.fn().mockResolvedValue({
         id: 10,
         categoryId: 1,
-        categoryName: 'Electronics',
+        categoryName: 'Headphones & Earbuds',
         name: 'Studio Headphones',
         sku: 'HD-10',
         brand: 'Sony',
@@ -181,7 +184,9 @@ function renderWithProviders(
     <MemoryRouter initialEntries={initialEntries}>
       <NotificationProvider>
         <AuthProvider>
-          <CartProvider>{ui}</CartProvider>
+          <CartProvider>
+            <WishlistProvider>{ui}</WishlistProvider>
+          </CartProvider>
         </AuthProvider>
       </NotificationProvider>
     </MemoryRouter>,
@@ -304,5 +309,30 @@ describe('Online Shopping Management Frontend', () => {
     renderWithProviders(<AdminDashboardPage />);
     expect(await screen.findByText('Admin Dashboard')).toBeInTheDocument();
     expect(screen.getByText('12')).toBeInTheDocument();
+  });
+
+  it('saves electronics product to wishlist and displays it on WishlistPage', async () => {
+    const user = userEvent.setup();
+    renderWithProviders(
+      <Routes>
+        <Route path="/products" element={<ProductListPage />} />
+        <Route path="/wishlist" element={<WishlistPage />} />
+      </Routes>,
+      ['/products'],
+    );
+
+    const wishlistBtn = await screen.findByRole('button', { name: /save studio headphones to wishlist/i });
+    await user.click(wishlistBtn);
+    expect(screen.getByRole('button', { name: /remove studio headphones from wishlist/i })).toBeInTheDocument();
+
+    renderWithProviders(
+      <Routes>
+        <Route path="/wishlist" element={<WishlistPage />} />
+      </Routes>,
+      ['/wishlist'],
+    );
+
+    expect(await screen.findByText('Studio Headphones')).toBeInTheDocument();
+    expect(screen.getByText(/1 saved electronics item/i)).toBeInTheDocument();
   });
 });

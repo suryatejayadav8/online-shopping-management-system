@@ -19,10 +19,18 @@ export function CartPage() {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
-      <div className="flex items-center justify-between border-b border-slate-200 pb-5">
+      <div className="mb-6 flex items-center gap-3 text-xs font-semibold">
+        <span className="rounded-full bg-[#EF8954] px-3 py-1 text-white">1. Cart</span>
+        <span className="text-[#777777]">&rarr;</span>
+        <span className="rounded-full border border-[#EEE7DF] bg-[#FFF9F3] px-3 py-1 text-[#777777]">2. Checkout</span>
+        <span className="text-[#777777]">&rarr;</span>
+        <span className="rounded-full border border-[#EEE7DF] bg-[#FFF9F3] px-3 py-1 text-[#777777]">3. Confirmed</span>
+      </div>
+
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#EEE7DF] pb-5">
         <div>
-          <h1 className="font-display text-3xl font-extrabold text-slate-900">Shopping Cart</h1>
-          <p className="mt-1 text-sm text-slate-500">
+          <h1 className="font-display text-3xl font-bold text-[#172C3A]">Shopping Cart</h1>
+          <p className="mt-1 text-sm text-[#777777]">
             {cart?.totalItems ?? 0} item(s) persisted in your account cart.
           </p>
         </div>
@@ -30,7 +38,7 @@ export function CartPage() {
           <button
             type="button"
             onClick={() => setConfirmClear(true)}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-rose-200 px-3.5 py-2 text-xs font-semibold text-rose-600 hover:bg-rose-50"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2 text-xs font-semibold text-rose-700 transition hover:bg-rose-100"
           >
             <Trash2 className="h-4 w-4" />
             Clear Cart
@@ -39,13 +47,13 @@ export function CartPage() {
       </div>
 
       {items.length === 0 ? (
-        <div className="mt-10 rounded-3xl border border-dashed border-slate-300 bg-white p-14 text-center">
-          <ShoppingBag className="mx-auto h-12 w-12 text-slate-300" />
-          <h2 className="mt-4 text-xl font-bold text-slate-900">Your cart is empty</h2>
-          <p className="mt-1 text-sm text-slate-500">Explore our catalog and add items you love.</p>
+        <div className="mt-10 rounded-3xl border border-dashed border-[#EEE7DF] bg-[#FFF9F3] p-14 text-center">
+          <ShoppingBag className="mx-auto h-12 w-12 text-[#EF8954]" />
+          <h2 className="mt-4 font-display text-2xl font-bold text-[#172C3A]">Your cart is empty</h2>
+          <p className="mt-1.5 text-sm text-[#777777]">Explore our electronics catalog and add items you love.</p>
           <Link
             to="/products"
-            className="mt-6 inline-flex items-center gap-2 rounded-xl bg-brand-600 px-6 py-3 text-sm font-bold text-white hover:bg-brand-700"
+            className="mt-6 inline-flex items-center gap-2 rounded-xl bg-[#EF8954] px-6 py-3 text-sm font-bold text-white transition hover:bg-[#E2743D]"
           >
             Browse Products
             <ArrowRight className="h-4 w-4" />
@@ -64,38 +72,38 @@ export function CartPage() {
             ))}
           </div>
 
-          <aside className="h-fit rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
-            <h2 className="font-display text-lg font-extrabold text-slate-900">Order Summary</h2>
+          <aside className="h-fit rounded-3xl border border-[#EEE7DF] bg-[#FFF9F3] p-6 shadow-card">
+            <h2 className="font-display text-xl font-bold text-[#172C3A]">Order Summary</h2>
             <dl className="mt-5 space-y-3 text-sm">
-              <div className="flex justify-between text-slate-600">
+              <div className="flex justify-between text-[#777777]">
                 <dt>Subtotal</dt>
-                <dd className="font-semibold text-slate-900">{formatCurrency(cart?.subtotalAmount)}</dd>
+                <dd className="font-semibold text-[#172C3A]">{formatCurrency(cart?.subtotalAmount)}</dd>
               </div>
-              <div className="flex justify-between text-emerald-600">
+              <div className="flex justify-between text-emerald-700">
                 <dt>Catalog Savings</dt>
                 <dd className="font-semibold">-{formatCurrency(cart?.discountAmount)}</dd>
               </div>
-              <div className="flex justify-between text-slate-600">
+              <div className="flex justify-between text-[#777777]">
                 <dt>Delivery Charges</dt>
-                <dd className="font-semibold text-slate-900">
+                <dd className="font-semibold text-[#172C3A]">
                   {cart && cart.shippingAmount === 0 ? 'FREE' : formatCurrency(cart?.shippingAmount)}
                 </dd>
               </div>
-              <div className="border-t border-slate-200 pt-3 flex justify-between text-base font-extrabold text-slate-900">
+              <div className="flex justify-between border-t border-[#EEE7DF] pt-3.5 text-base font-extrabold text-[#172C3A]">
                 <dt>Total</dt>
-                <dd>{formatCurrency(cart?.totalAmount)}</dd>
+                <dd className="text-xl text-[#172C3A]">{formatCurrency(cart?.totalAmount)}</dd>
               </div>
             </dl>
 
             <Link
               to="/checkout"
-              className="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-brand-600 px-5 py-3 text-sm font-bold text-white shadow hover:bg-brand-700"
+              className="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-[#EF8954] px-5 py-3.5 text-sm font-bold text-white shadow-sm transition hover:bg-[#E2743D]"
             >
               <span>Proceed to Checkout</span>
               <ArrowRight className="h-4 w-4" />
             </Link>
-            <p className="mt-3 text-center text-xs text-slate-400">
-              Free delivery on orders ₹999 or above. Prices are verified on our server.
+            <p className="mt-3 text-center text-xs text-[#777777]">
+              Free delivery on orders &#8377;999 or above. Prices are verified on our server.
             </p>
           </aside>
         </div>

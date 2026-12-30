@@ -17,7 +17,7 @@ public class OpenApiConfig {
         final String schemeName = "bearerAuth";
         return new OpenAPI()
                 .info(new Info()
-                        .title("NovaMart — Online Shopping Management System API")
+                        .title("ELECTROHUB – Full-Stack Electronics E-Commerce Application API")
                         .description("REST API for Email OTP Authentication, Product Catalog, Cart, Checkout, Order Tracking, and Admin Management backed by MySQL 8.4.")
                         .version("1.0.0")
                         .contact(new Contact().name("Surya Teja Yadav").url("https://github.com/suryatejayadav8")))

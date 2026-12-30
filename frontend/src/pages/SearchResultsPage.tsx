@@ -39,12 +39,13 @@ export function SearchResultsPage() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-      <div className="flex flex-col gap-4 border-b border-slate-200 pb-6 sm:flex-row sm:items-end sm:justify-between">
+      <div className="flex flex-col gap-4 border-b border-[#EEE7DF] pb-6 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h1 className="font-display text-3xl font-extrabold text-slate-900">
+          <span className="text-xs font-bold uppercase tracking-[0.16em] text-[#EF8954]">Search</span>
+          <h1 className="mt-1 font-display text-3xl font-bold text-[#172C3A]">
             Search Results {query ? `for "${query}"` : ''}
           </h1>
-          <p className="mt-1 text-sm text-slate-500">{total} matching product(s) found.</p>
+          <p className="mt-1 text-sm text-[#777777]">{total} matching electronics item(s) found.</p>
         </div>
 
         <select
@@ -55,7 +56,7 @@ export function SearchResultsPage() {
             next.set('sort', e.target.value);
             setSearchParams(next);
           }}
-          className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-700"
+          className="rounded-xl border border-[#EEE7DF] bg-white px-3 py-2 text-sm text-[#172C3A] focus:border-[#EF8954] focus:outline-none"
         >
           <option value="newest">Newest Arrivals</option>
           <option value="price_asc">Price: Low to High</option>
@@ -72,7 +73,7 @@ export function SearchResultsPage() {
         ) : (
           <ProductGrid
             products={products}
-            emptyTitle="No matching products"
+            emptyTitle="No matching electronics"
             emptyMessage="Try searching with a different product name, brand, or category keyword."
           />
         )}

@@ -3,10 +3,33 @@
 @tailwind utilities;
 
 @layer base {
+  html {
+    color-scheme: light;
+    background-color: #FFFFFF;
+    color: #172C3A;
+  }
+
   body {
-    font-family: 'Inter', system-ui, sans-serif;
-  }
-  h1, h2, h3, h4 {
     font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+    background-color: #FFFFFF;
+    color: #172C3A;
   }
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FFF9F3;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #E2D5C8;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #EF8954;
 }

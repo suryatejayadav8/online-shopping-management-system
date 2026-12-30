@@ -62,8 +62,9 @@ export function AdminOrdersPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="font-display text-2xl font-extrabold text-slate-900">Manage Orders</h1>
-          <p className="text-sm text-slate-500">Inspect customer orders and update fulfillment status.</p>
+          <span className="text-xs font-bold uppercase tracking-[0.16em] text-[#EF8954]">Fulfillment</span>
+          <h1 className="mt-1 font-display text-3xl font-bold text-[#172C3A]">Manage Orders</h1>
+          <p className="text-sm text-[#777777]">Inspect customer orders and update fulfillment status.</p>
         </div>
         <div className="flex flex-wrap gap-3">
           <input
@@ -71,12 +72,12 @@ export function AdminOrdersPage() {
             placeholder="Search order # or customer..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+            className="rounded-xl border border-[#EEE7DF] bg-white px-3 py-2 text-sm text-[#172C3A] focus:border-[#EF8954] focus:outline-none"
           />
           <select
             value={filterStatus}
             onChange={(e) => setFilterStatus(e.target.value)}
-            className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+            className="rounded-xl border border-[#EEE7DF] bg-white px-3 py-2 text-sm text-[#172C3A] focus:border-[#EF8954] focus:outline-none"
           >
             <option value="">All Statuses</option>
             {ALL_STATUSES.map((s) => (
@@ -89,7 +90,7 @@ export function AdminOrdersPage() {
       {loading ? (
         <LoadingSpinner label="Loading customer orders..." />
       ) : filtered.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-12 text-center text-sm text-slate-500">
+        <div className="rounded-2xl border border-dashed border-[#EEE7DF] bg-white p-12 text-center text-sm text-[#777777]">
           No matching orders found.
         </div>
       ) : (
@@ -97,31 +98,31 @@ export function AdminOrdersPage() {
           {filtered.map((order) => {
             const locked = order.orderStatus === 'DELIVERED' || order.orderStatus === 'CANCELLED';
             return (
-              <div key={order.id} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-                <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4">
+              <div key={order.id} className="rounded-2xl border border-[#EEE7DF] bg-white p-5 shadow-card">
+                <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#EEE7DF] pb-4">
                   <div>
                     <div className="flex items-center gap-3">
-                      <span className="font-mono font-extrabold text-slate-900">{order.orderNumber}</span>
+                      <span className="font-mono font-bold text-[#172C3A]">{order.orderNumber}</span>
                       <span className={`rounded-full border px-2.5 py-0.5 text-xs font-bold ${ORDER_STATUS_META[order.orderStatus].color}`}>
                         {ORDER_STATUS_META[order.orderStatus].label}
                       </span>
                     </div>
-                    <p className="mt-1 text-xs text-slate-500">
-                      Customer: <strong>{order.customerName}</strong> ({order.customerEmail}) · {formatDateTime(order.createdAt)}
+                    <p className="mt-1 text-xs text-[#777777]">
+                      Customer: <strong className="text-[#172C3A]">{order.customerName}</strong> ({order.customerEmail}) · {formatDateTime(order.createdAt)}
                     </p>
                   </div>
 
                   <div className="flex items-center gap-4">
                     <div className="text-right">
-                      <span className="block text-base font-extrabold text-slate-900">{formatCurrency(order.totalAmount)}</span>
-                      <span className="text-xs text-slate-500">{order.paymentStatus}</span>
+                      <span className="block text-base font-extrabold text-[#172C3A]">{formatCurrency(order.totalAmount)}</span>
+                      <span className="text-xs text-[#777777]">{order.paymentStatus}</span>
                     </div>
                     <select
                       aria-label={`Update status for ${order.orderNumber}`}
                       disabled={locked}
                       value={order.orderStatus}
                       onChange={(e) => handleStatusChange(order.id, e.target.value as OrderStatus)}
-                      className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-700 disabled:bg-slate-100"
+                      className="rounded-xl border border-[#EEE7DF] bg-[#FFF9F3] px-3 py-2 text-xs font-semibold text-[#172C3A] disabled:opacity-50"
                     >
                       {ALL_STATUSES.map((s) => (
                         <option key={s} value={s}>{ORDER_STATUS_META[s].label}</option>
@@ -130,12 +131,12 @@ export function AdminOrdersPage() {
                   </div>
                 </div>
 
-                <div className="mt-3 flex flex-wrap gap-4 text-xs text-slate-600">
+                <div className="mt-3 flex flex-wrap gap-4 text-xs text-[#777777]">
                   <div>
-                    <strong>Ship To:</strong> {order.shippingName}, {order.shippingAddress}, {order.shippingCity}, {order.shippingState} ({order.shippingPhone})
+                    <strong className="text-[#172C3A]">Ship To:</strong> {order.shippingName}, {order.shippingAddress}, {order.shippingCity}, {order.shippingState} ({order.shippingPhone})
                   </div>
                   <div>
-                    <strong>Items:</strong> {order.items.map((i) => `${i.productName} ×${i.quantity}`).join(', ')}
+                    <strong className="text-[#172C3A]">Items:</strong> {order.items.map((i) => `${i.productName} ×${i.quantity}`).join(', ')}
                   </div>
                 </div>
               </div>

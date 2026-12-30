@@ -58,21 +58,21 @@ export function LoginPage() {
 
   return (
     <div className="mx-auto flex max-w-md flex-col justify-center px-4 py-14 sm:px-6">
-      <div className="rounded-3xl border border-slate-200 bg-white p-8 shadow-xl">
+      <div className="rounded-3xl border border-[#EEE7DF] bg-white p-8 shadow-soft">
         <div className="flex items-center justify-center">
-          <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-50 text-brand-600">
+          <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#FFF9F3] border border-[#F8E5D6] text-[#EF8954]">
             {mode === 'REGISTER' ? <UserPlus className="h-6 w-6" /> : <ShieldCheck className="h-6 w-6" />}
           </span>
         </div>
 
-        <h1 className="mt-4 text-center font-display text-2xl font-extrabold text-slate-900">
-          {mode === 'REGISTER' ? 'Create Your NovaMart Account' : 'Sign In with Email OTP'}
+        <h1 className="mt-4 text-center font-display text-2xl font-bold text-[#172C3A]">
+          {mode === 'REGISTER' ? 'Create Your ELECTROHUB Account' : 'Sign In with Email OTP'}
         </h1>
-        <p className="mt-2 text-center text-sm text-slate-500">
+        <p className="mt-2 text-center text-sm text-[#777777]">
           Passwordless, secure 6-digit verification delivered directly to your inbox.
         </p>
 
-        <div className="mt-6 grid grid-cols-2 rounded-xl bg-slate-100 p-1">
+        <div className="mt-6 grid grid-cols-2 rounded-xl border border-[#EEE7DF] bg-[#FFF9F3] p-1">
           <button
             type="button"
             onClick={() => {
@@ -80,7 +80,7 @@ export function LoginPage() {
               setError(null);
             }}
             className={`rounded-lg py-2 text-xs font-bold transition ${
-              mode === 'LOGIN' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600'
+              mode === 'LOGIN' ? 'bg-white text-[#172C3A] shadow-sm' : 'text-[#777777] hover:text-[#172C3A]'
             }`}
           >
             Existing Customer
@@ -92,7 +92,7 @@ export function LoginPage() {
               setError(null);
             }}
             className={`rounded-lg py-2 text-xs font-bold transition ${
-              mode === 'REGISTER' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600'
+              mode === 'REGISTER' ? 'bg-white text-[#172C3A] shadow-sm' : 'text-[#777777] hover:text-[#172C3A]'
             }`}
           >
             New Registration
@@ -108,7 +108,7 @@ export function LoginPage() {
         <form onSubmit={handleSubmit} className="mt-6 space-y-4" noValidate>
           {mode === 'REGISTER' && (
             <div>
-              <label htmlFor="fullName" className="block text-sm font-semibold text-slate-700">
+              <label htmlFor="fullName" className="block text-sm font-semibold text-[#172C3A]">
                 Full Name
               </label>
               <input
@@ -117,17 +117,17 @@ export function LoginPage() {
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
                 placeholder="Surya Teja Yadav"
-                className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
+                className="mt-1.5 w-full rounded-xl border border-[#EEE7DF] bg-[#FFF9F3] px-3.5 py-2.5 text-sm text-[#172C3A] focus:border-[#EF8954] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#F8E5D6]"
               />
             </div>
           )}
 
           <div>
-            <label htmlFor="email" className="block text-sm font-semibold text-slate-700">
+            <label htmlFor="email" className="block text-sm font-semibold text-[#172C3A]">
               Email Address
             </label>
             <div className="relative mt-1.5">
-              <Mail className="pointer-events-none absolute left-3.5 top-3 h-4 w-4 text-slate-400" />
+              <Mail className="pointer-events-none absolute left-3.5 top-3 h-4 w-4 text-[#777777]" />
               <input
                 id="email"
                 type="email"
@@ -135,7 +135,7 @@ export function LoginPage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@example.com"
-                className="w-full rounded-xl border border-slate-300 py-2.5 pl-10 pr-3.5 text-sm focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
+                className="w-full rounded-xl border border-[#EEE7DF] bg-[#FFF9F3] py-2.5 pl-10 pr-3.5 text-sm text-[#172C3A] focus:border-[#EF8954] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#F8E5D6]"
               />
             </div>
           </div>
@@ -143,14 +143,14 @@ export function LoginPage() {
           <button
             type="submit"
             disabled={submitting}
-            className="flex w-full items-center justify-center gap-2 rounded-xl bg-brand-600 px-4 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-brand-700 disabled:opacity-60"
+            className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#EF8954] px-4 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-[#E2743D] disabled:opacity-60"
           >
             <span>{submitting ? 'Sending OTP...' : 'Send OTP'}</span>
             <ArrowRight className="h-4 w-4" />
           </button>
         </form>
 
-        <p className="mt-5 text-center text-xs text-slate-400">
+        <p className="mt-5 text-center text-xs text-[#777777]">
           Your 6-digit code expires in 5 minutes and can only be used once.
         </p>
       </div>

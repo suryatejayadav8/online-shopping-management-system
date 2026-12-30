@@ -6,6 +6,9 @@ import { LoadingSpinner } from '../../components/LoadingSpinner';
 import { ConfirmationDialog } from '../../components/ConfirmationDialog';
 import { useNotification } from '../../context/NotificationContext';
 
+const INPUT_CLASS =
+  'rounded-xl border border-[#EEE7DF] bg-[#FFF9F3] px-3 py-2 text-sm text-[#172C3A] placeholder:text-[#777777] focus:border-[#EF8954] focus:bg-white focus:outline-none';
+
 export function AdminCategoriesPage() {
   const { notify } = useNotification();
   const [categories, setCategories] = useState<Category[]>([]);
@@ -54,21 +57,22 @@ export function AdminCategoriesPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="font-display text-2xl font-extrabold text-slate-900">Manage Categories</h1>
-        <p className="text-sm text-slate-500">Organize your catalog departments.</p>
+        <span className="text-xs font-bold uppercase tracking-[0.16em] text-[#EF8954]">Departments</span>
+        <h1 className="mt-1 font-display text-3xl font-bold text-[#172C3A]">Manage Categories</h1>
+        <p className="text-sm text-[#777777]">Organize your electronics catalog departments.</p>
       </div>
 
-      <form onSubmit={handleSubmit} className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-        <h2 className="font-display text-base font-bold text-slate-900">
+      <form onSubmit={handleSubmit} className="rounded-2xl border border-[#EEE7DF] bg-white p-6 shadow-card">
+        <h2 className="font-display text-lg font-bold text-[#172C3A]">
           {editingId ? 'Edit Category' : 'Add Category'}
         </h2>
         <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-3">
-          <input required placeholder="Category Name" value={name} onChange={(e) => setName(e.target.value)} className="rounded-xl border border-slate-300 px-3 py-2 text-sm" />
-          <input placeholder="Description" value={description} onChange={(e) => setDescription(e.target.value)} className="rounded-xl border border-slate-300 px-3 py-2 text-sm" />
-          <input placeholder="Image URL" value={imageUrl} onChange={(e) => setImageUrl(e.target.value)} className="rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+          <input required placeholder="Category Name" value={name} onChange={(e) => setName(e.target.value)} className={INPUT_CLASS} />
+          <input placeholder="Description" value={description} onChange={(e) => setDescription(e.target.value)} className={INPUT_CLASS} />
+          <input placeholder="Image URL" value={imageUrl} onChange={(e) => setImageUrl(e.target.value)} className={INPUT_CLASS} />
         </div>
         <div className="mt-4 flex gap-3">
-          <button type="submit" className="inline-flex items-center gap-1.5 rounded-xl bg-brand-600 px-4 py-2 text-sm font-bold text-white">
+          <button type="submit" className="inline-flex items-center gap-1.5 rounded-xl bg-[#EF8954] px-4 py-2 text-sm font-bold text-white hover:bg-[#E2743D]">
             <Plus className="h-4 w-4" />
             {editingId ? 'Update Category' : 'Create Category'}
           </button>
@@ -81,7 +85,7 @@ export function AdminCategoriesPage() {
                 setDescription('');
                 setImageUrl('');
               }}
-              className="rounded-xl border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-600"
+              className="rounded-xl border border-[#EEE7DF] bg-[#FFF9F3] px-4 py-2 text-sm font-semibold text-[#172C3A]"
             >
               Cancel
             </button>
@@ -94,12 +98,12 @@ export function AdminCategoriesPage() {
       ) : (
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
           {categories.map((cat) => (
-            <div key={cat.id} className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+            <div key={cat.id} className="flex flex-col justify-between rounded-2xl border border-[#EEE7DF] bg-white p-5 shadow-card">
               <div>
-                <h3 className="font-bold text-slate-900">{cat.name}</h3>
-                <p className="mt-1 text-xs text-slate-500">{cat.description || 'No description'}</p>
+                <h3 className="font-display text-lg font-bold text-[#172C3A]">{cat.name}</h3>
+                <p className="mt-1 text-xs text-[#777777]">{cat.description || 'No description'}</p>
               </div>
-              <div className="mt-4 flex items-center gap-3 border-t border-slate-100 pt-3">
+              <div className="mt-4 flex items-center gap-4 border-t border-[#EEE7DF] pt-3">
                 <button
                   type="button"
                   onClick={() => {
@@ -108,7 +112,7 @@ export function AdminCategoriesPage() {
                     setDescription(cat.description || '');
                     setImageUrl(cat.imageUrl || '');
                   }}
-                  className="inline-flex items-center gap-1 text-xs font-bold text-brand-600"
+                  className="inline-flex items-center gap-1 text-xs font-bold text-[#EF8954] hover:underline"
                 >
                   <Pencil className="h-3.5 w-3.5" />
                   Edit
@@ -116,7 +120,7 @@ export function AdminCategoriesPage() {
                 <button
                   type="button"
                   onClick={() => setDeleteId(cat.id)}
-                  className="inline-flex items-center gap-1 text-xs font-bold text-rose-600"
+                  className="inline-flex items-center gap-1 text-xs font-bold text-rose-600 hover:underline"
                 >
                   <Trash2 className="h-3.5 w-3.5" />
                   Delete

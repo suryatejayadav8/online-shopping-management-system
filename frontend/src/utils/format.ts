@@ -32,11 +32,11 @@ export function resolveImageUrl(url?: string | null): string {
 }
 
 export const ORDER_STATUS_META: Record<OrderStatus, { label: string; color: string }> = {
-  PLACED: { label: 'Placed', color: 'bg-blue-50 text-blue-700 border-blue-200' },
-  CONFIRMED: { label: 'Confirmed', color: 'bg-indigo-50 text-indigo-700 border-indigo-200' },
-  PACKED: { label: 'Packed', color: 'bg-purple-50 text-purple-700 border-purple-200' },
-  SHIPPED: { label: 'Shipped', color: 'bg-amber-50 text-amber-700 border-amber-200' },
-  OUT_FOR_DELIVERY: { label: 'Out for Delivery', color: 'bg-orange-50 text-orange-700 border-orange-200' },
-  DELIVERED: { label: 'Delivered', color: 'bg-emerald-50 text-emerald-700 border-emerald-200' },
+  PLACED: { label: 'Placed', color: 'bg-[#FFF9F3] text-[#172C3A] border-[#EEE7DF]' },
+  CONFIRMED: { label: 'Confirmed', color: 'bg-[#F8E5D6] text-[#172C3A] border-[#EF8954]/40' },
+  PACKED: { label: 'Packed', color: 'bg-amber-50 text-amber-800 border-amber-200' },
+  SHIPPED: { label: 'Shipped', color: 'bg-sky-50 text-sky-800 border-sky-200' },
+  OUT_FOR_DELIVERY: { label: 'Out for Delivery', color: 'bg-orange-50 text-[#C85A24] border-[#EF8954]/40' },
+  DELIVERED: { label: 'Delivered', color: 'bg-emerald-50 text-emerald-800 border-emerald-200' },
   CANCELLED: { label: 'Cancelled', color: 'bg-rose-50 text-rose-700 border-rose-200' },
 };

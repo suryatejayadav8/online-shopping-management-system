@@ -18,6 +18,9 @@ const EMPTY_FORM = {
   defaultAddress: false,
 };
 
+const INPUT_CLASS =
+  'rounded-xl border border-[#EEE7DF] bg-[#FFF9F3] px-3 py-2 text-sm text-[#172C3A] placeholder:text-[#777777] focus:border-[#EF8954] focus:bg-white focus:outline-none';
+
 export function AddressesPage() {
   const { notify } = useNotification();
   const [addresses, setAddresses] = useState<Address[]>([]);
@@ -79,10 +82,11 @@ export function AddressesPage() {
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:px-8">
-      <div className="flex items-center justify-between border-b border-slate-200 pb-5">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#EEE7DF] pb-5">
         <div>
-          <h1 className="font-display text-3xl font-extrabold text-slate-900">Saved Addresses</h1>
-          <p className="mt-1 text-sm text-slate-500">Manage delivery addresses for fast checkout.</p>
+          <span className="text-xs font-bold uppercase tracking-[0.16em] text-[#EF8954]">Shipping</span>
+          <h1 className="mt-1 font-display text-3xl font-bold text-[#172C3A]">Saved Addresses</h1>
+          <p className="mt-1 text-sm text-[#777777]">Manage delivery addresses for fast checkout.</p>
         </div>
         <button
           type="button"
@@ -91,7 +95,7 @@ export function AddressesPage() {
             setForm(EMPTY_FORM);
             setShowForm(!showForm);
           }}
-          className="inline-flex items-center gap-2 rounded-xl bg-brand-600 px-4 py-2.5 text-sm font-bold text-white hover:bg-brand-700"
+          className="inline-flex items-center gap-2 rounded-xl bg-[#EF8954] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#E2743D]"
         >
           <Plus className="h-4 w-4" />
           Add Address
@@ -99,26 +103,26 @@ export function AddressesPage() {
       </div>
 
       {showForm && (
-        <form onSubmit={handleSubmit} className="mt-6 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
-          <h2 className="font-display text-lg font-bold text-slate-900">
+        <form onSubmit={handleSubmit} className="mt-6 rounded-3xl border border-[#EEE7DF] bg-white p-6 shadow-card">
+          <h2 className="font-display text-lg font-bold text-[#172C3A]">
             {editingId ? 'Edit Delivery Address' : 'New Delivery Address'}
           </h2>
           <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <input required placeholder="Full Name" value={form.fullName} onChange={(e) => setForm({ ...form, fullName: e.target.value })} className="rounded-xl border border-slate-300 px-3 py-2 text-sm" />
-            <input required placeholder="Phone" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} className="rounded-xl border border-slate-300 px-3 py-2 text-sm" />
-            <input required placeholder="Address Line" value={form.addressLine} onChange={(e) => setForm({ ...form, addressLine: e.target.value })} className="rounded-xl border border-slate-300 px-3 py-2 text-sm sm:col-span-2" />
-            <input required placeholder="City" value={form.city} onChange={(e) => setForm({ ...form, city: e.target.value })} className="rounded-xl border border-slate-300 px-3 py-2 text-sm" />
-            <input required placeholder="State" value={form.state} onChange={(e) => setForm({ ...form, state: e.target.value })} className="rounded-xl border border-slate-300 px-3 py-2 text-sm" />
-            <input required placeholder="Postal Code" value={form.postalCode} onChange={(e) => setForm({ ...form, postalCode: e.target.value })} className="rounded-xl border border-slate-300 px-3 py-2 text-sm" />
-            <input placeholder="Label (Home / Work)" value={form.label} onChange={(e) => setForm({ ...form, label: e.target.value })} className="rounded-xl border border-slate-300 px-3 py-2 text-sm" />
-            <label className="flex items-center gap-2 text-sm font-medium text-slate-700 sm:col-span-2">
-              <input type="checkbox" checked={form.defaultAddress} onChange={(e) => setForm({ ...form, defaultAddress: e.target.checked })} />
+            <input required placeholder="Full Name" value={form.fullName} onChange={(e) => setForm({ ...form, fullName: e.target.value })} className={INPUT_CLASS} />
+            <input required placeholder="Phone" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} className={INPUT_CLASS} />
+            <input required placeholder="Address Line" value={form.addressLine} onChange={(e) => setForm({ ...form, addressLine: e.target.value })} className={`${INPUT_CLASS} sm:col-span-2`} />
+            <input required placeholder="City" value={form.city} onChange={(e) => setForm({ ...form, city: e.target.value })} className={INPUT_CLASS} />
+            <input required placeholder="State" value={form.state} onChange={(e) => setForm({ ...form, state: e.target.value })} className={INPUT_CLASS} />
+            <input required placeholder="Postal Code" value={form.postalCode} onChange={(e) => setForm({ ...form, postalCode: e.target.value })} className={INPUT_CLASS} />
+            <input placeholder="Label (Home / Work)" value={form.label} onChange={(e) => setForm({ ...form, label: e.target.value })} className={INPUT_CLASS} />
+            <label className="flex items-center gap-2 text-sm font-medium text-[#172C3A] sm:col-span-2">
+              <input type="checkbox" checked={form.defaultAddress} onChange={(e) => setForm({ ...form, defaultAddress: e.target.checked })} className="accent-[#EF8954]" />
               Set as default delivery address
             </label>
           </div>
           <div className="mt-5 flex gap-3">
-            <button type="submit" className="rounded-xl bg-brand-600 px-5 py-2.5 text-sm font-bold text-white">Save Address</button>
-            <button type="button" onClick={() => setShowForm(false)} className="rounded-xl border border-slate-200 px-5 py-2.5 text-sm font-semibold text-slate-600">Cancel</button>
+            <button type="submit" className="rounded-xl bg-[#EF8954] px-5 py-2.5 text-sm font-bold text-white hover:bg-[#E2743D]">Save Address</button>
+            <button type="button" onClick={() => setShowForm(false)} className="rounded-xl border border-[#EEE7DF] bg-[#FFF9F3] px-5 py-2.5 text-sm font-semibold text-[#172C3A]">Cancel</button>
           </div>
         </form>
       )}
@@ -127,27 +131,27 @@ export function AddressesPage() {
         {loading ? (
           <LoadingSpinner label="Loading saved addresses..." />
         ) : addresses.length === 0 ? (
-          <div className="rounded-3xl border border-dashed border-slate-300 bg-white p-12 text-center">
-            <MapPin className="mx-auto h-10 w-10 text-slate-300" />
-            <h2 className="mt-3 text-lg font-bold text-slate-800">No saved addresses yet</h2>
-            <p className="mt-1 text-sm text-slate-500">Add a delivery address to speed up checkout.</p>
+          <div className="rounded-3xl border border-dashed border-[#EEE7DF] bg-[#FFF9F3] p-12 text-center">
+            <MapPin className="mx-auto h-10 w-10 text-[#EF8954]" />
+            <h2 className="mt-3 font-display text-lg font-bold text-[#172C3A]">No saved addresses yet</h2>
+            <p className="mt-1 text-sm text-[#777777]">Add a delivery address to speed up checkout.</p>
           </div>
         ) : (
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             {addresses.map((addr) => (
-              <div key={addr.id} className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+              <div key={addr.id} className="flex flex-col justify-between rounded-2xl border border-[#EEE7DF] bg-white p-5 shadow-card">
                 <div>
                   <div className="flex items-center justify-between">
-                    <span className="rounded-md bg-slate-100 px-2.5 py-0.5 text-xs font-bold text-slate-700">{addr.label}</span>
-                    {addr.defaultAddress && <span className="rounded-full bg-brand-50 px-2.5 py-0.5 text-xs font-bold text-brand-700">Default</span>}
+                    <span className="rounded-md bg-[#FFF9F3] border border-[#EEE7DF] px-2.5 py-0.5 text-xs font-bold text-[#172C3A]">{addr.label}</span>
+                    {addr.defaultAddress && <span className="rounded-full bg-[#F8E5D6] px-2.5 py-0.5 text-xs font-bold text-[#EF8954]">Default</span>}
                   </div>
-                  <p className="mt-3 font-bold text-slate-900">{addr.fullName}</p>
-                  <p className="text-sm text-slate-600">{addr.addressLine}</p>
-                  <p className="text-sm text-slate-600">{addr.city}, {addr.state} - {addr.postalCode}</p>
-                  <p className="mt-1 text-xs text-slate-500">Phone: {addr.phone}</p>
+                  <p className="mt-3 font-bold text-[#172C3A]">{addr.fullName}</p>
+                  <p className="text-sm text-[#777777]">{addr.addressLine}</p>
+                  <p className="text-sm text-[#777777]">{addr.city}, {addr.state} - {addr.postalCode}</p>
+                  <p className="mt-1 text-xs text-[#777777]">Phone: {addr.phone}</p>
                 </div>
-                <div className="mt-4 flex items-center gap-3 border-t border-slate-100 pt-3">
-                  <button type="button" onClick={() => handleEdit(addr)} className="text-xs font-bold text-brand-600 hover:underline">
+                <div className="mt-4 flex items-center gap-4 border-t border-[#EEE7DF] pt-3">
+                  <button type="button" onClick={() => handleEdit(addr)} className="text-xs font-bold text-[#EF8954] hover:underline">
                     Edit
                   </button>
                   <button type="button" onClick={() => setDeleteId(addr.id)} className="inline-flex items-center gap-1 text-xs font-bold text-rose-600 hover:underline">
